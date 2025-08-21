@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUILD</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Use Inter font for a clean, modern look */
+     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc;
+        }.
+
+        /* Custom style for the subtle gradient on the image in the hero section */
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 25%);
+            z-index: 1;
+        }
+
+        /* Custom scrollbar for the projects section */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    class="text-blue-600">
+                    <path
+                        d="M12 2L2 7V17L12 22L22 17V7L12 2ZM12 4.1L20 8.5V15.5L12 19.9L4 15.5V8.5L12 4.1ZM12 13L17 10.25L12 7.5L7 10.25L12 13Z"
+                        fill="currentColor" />
+                    <path d="M12 13L12 19.9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <span class="text-2xl font-bold text-gray-800">BUILD</span>
+            </div>
+
+            <!-- Navigation Links (Hidden on Mobile) -->
+            <div class="hidden md:flex flex-grow justify-center space-x-8 text-gray-600">
+                <a href="#" class="hover:text-blue-600 font-medium">About us</a>
+                <a href="#" class="hover:text-blue-600 font-medium">Projects</a>
+                <a href="#" class="hover:text-blue-600 font-medium">Agents</a>
+                <a href="#" class="hover:text-blue-600 font-medium">Contact us</a>
+                <a href="#" class="hover:text-blue-600 font-medium">Settings</a>
+            </div>
+
+            <!-- Action Buttons and Search Icon -->
+            <div class="flex items-center space-x-4">
+                <button class="text-gray-600 hover:text-blue-600 hidden md:block">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </button>
+                <button
+                    class="hidden md:inline-block px-4 py-2 text-gray-800 font-medium rounded-lg hover:bg-gray-100 transition-colors">
+                    Get started
+                </button>
+                <button
+                    class="px-4 py-2 bg-blue-600 text-white font-medium rounded-lg shadow-md hover:bg-blue-700 transition-colors">
+                    Contact us
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="container mx-auto px-4 py-16 flex flex-col-reverse lg:flex-row items-center gap-12">
+        <!-- Left content -->
+        <div class="lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left">
+            <span class="text-sm font-semibold text-blue-600 uppercase tracking-wider mb-2">We are glad to have
+                you</span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight">Manage Your Property
+            </h1>
+            <p class="mt-4 text-lg text-gray-600 max-w-xl">
+                Your administration and everything becomes easier for you. Lorem ipsum dolor sit amet consectetur
+                adipiscing elit. Mauris in justo.
+            </p>
+            <div class="mt-8 flex flex-col sm:flex-row items-center w-full max-w-md gap-4">
+                <input type="text" placeholder="Enter your email"
+                    class="w-full px-5 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors">
+                <button
+                    class="w-full sm:w-auto px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-lg hover:bg-blue-700 transition-colors">
+                    Get a quote
+                </button>
+            </div>
+        </div>
+        <!-- Right image -->
+        <div class="lg:w-1/2 w-full lg:mt-0 mt-8 rounded-2xl overflow-hidden shadow-2xl relative hero-image">
+            <img src="https://media.istockphoto.com/id/506903162/photo/luxurious-villa-with-pool.jpg?s=612x612&w=0&k=20&c=Ek2P0DQ9nHQero4m9mdDyCVMVq3TLnXigxNPcZbgX2E="
+                alt="Modern house" class="w-full h-full object-cover">
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="container mx-auto px-4 py-16 text-center">
+        <h2 class="text-3xl font-bold text-gray-800">Everything should be this easy.</h2>
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div
+                class="flex flex-col items-center p-6 bg-white rounded-xl shadow-lg transition-transform hover:scale-105">
+                <svg class="w-12 h-12 text-blue-500 mb-4" fill="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm-1-11v-2h2v2h-2zm0 4v-2h2v2h-2zm-1 2v2h4v-2h-4z" />
+                </svg>
+                <h3 class="text-xl font-semibold text-gray-800">Answer questions</h3>
+                <p class="mt-2 text-gray-500 text-center">Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris
+                    in justo. Sed et sapien vitae nisl luctus</p>
+            </div>
+            <!-- Feature 2 -->
+            <div
+                class="flex flex-col items-center p-6 bg-white rounded-xl shadow-lg transition-transform hover:scale-105">
+                <svg class="w-12 h-12 text-blue-500 mb-4" fill="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12 2c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-1 4h2v10h-2V6zm-4 4h2v6h-2v-6zm8 0h2v6h-2v-6z" />
+                </svg>
+                <h3 class="text-xl font-semibold text-gray-800">Select a quote</h3>
+                <p class="mt-2 text-gray-500 text-center">Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris
+                    in justo. Sed et sapien vitae nisl luctus</p>
+            </div>
+            <!-- Feature 3 -->
+            <div
+                class="flex flex-col items-center p-6 bg-white rounded-xl shadow-lg transition-transform hover:scale-105">
+                <svg class="w-12 h-12 text-blue-500 mb-4" fill="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M19 3h-4.18c-1.39-1.28-3.08-2-4.82-2S8.57 1.72 7.18 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 1a3 3 0 100 6 3 3 0 000-6zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S7.51 9.5 10 9.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5zm0-2c1.38 0 2.5-1.12 2.5-2.5S11.38 11.5 10 11.5 7.5 12.62 7.5 14s1.12 2.5 2.5 2.5z" />
+                </svg>
+                <h3 class="text-xl font-semibold text-gray-800">Get registered</h3>
+                <p class="mt-2 text-gray-500 text-center">Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris
+                    in justo. Sed et sapien vitae nisl luctus</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="container mx-auto px-4 py-16">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-3xl font-bold text-gray-800">Our recent projects</h2>
+            <div class="flex space-x-4">
+                <button class="p-2 border border-gray-300 rounded-full hover:bg-gray-100 transition-colors">
+                    <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7">
+                        </path>
+                    </svg>
+                </button>
+                <button class="p-2 border border-gray-300 rounded-full hover:bg-gray-100 transition-colors">
+                    <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Project Cards Container (Horizontal Scroll) -->
+        <div class="flex overflow-x-auto gap-6 pb-4 no-scrollbar">
+            <!-- Project Card 1 -->
+            <div class="flex-shrink-0 w-80 bg-white rounded-xl shadow-lg overflow-hidden">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdYC_kWlqhsSTmk2YwsdYBMOWf4GIMpsyynA&s"
+                    alt="Project 1" class="w-full h-40 object-cover">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-800">Seldha Havortland II Villas</h3>
+                    <div class="flex items-center mt-2">
+                        <span class="text-sm font-semibold text-gray-900 mr-2">4.90</span>
+                        <!-- Star icons for rating -->
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69l4.168.001c.969 0 1.371 1.24.588 1.81l-3.374 2.454a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.542 1.118l-3.374-2.454a1 1 0 00-1.176 0l-3.374 2.454c-.787.57-1.843-.197-1.542-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.091 9.385c-.783-.57-.38-1.81.588-1.81l4.168-.001a1 1 0 00.95-.69L9.049 2.927z">
+                                </path>
+                            </svg>
+                            <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69l4.168.001c.969 0 1.371 1.24.588 1.81l-3.374 2.454a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.542 1.118l-3.374-2.454a1 1 0 00-1.176 0l-3.374 2.454c-.787.57-1.843-.197-1.542-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.091 9.385c-.783-.57-.38-1.81.588-1.81l4.168-.001a1 1 0 00.95-.69L9.049 2.927z">
+                                </path>
+                            </svg>
+                            <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69l4.168.001c.969 0 1.371 1.24.588 1.81l-3.374 2.454a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.542 1.118l-3.374-2.454a1 1 0 00-1.176 0l-3.374 2.454c-.787.57-1.843-.197-1.542-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.091 9.385c-.783-.57-.38-1.81.588-1.81l4.168-.001a1 1 0 00.95-.69L9.049 2.927z">
+                                </path>
+                            </svg>
+                            <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69l4.168.001c.969 0 1.371 1.24.588 1.81l-3.374 2.454a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.542 1.118l-3.374-2.454a1 1 0 00-1.176 0l-3.374 2.454c-.787.57-1.843-.197-1.542-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.091 9.385c-.783-.57-.38-1.81.588-1.81l4.168-.001a1 1 0 00.95-.69L9.049 2.927z">
+                                </path>
+                            </svg>
+                            <svg class="w-4 h-4 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69l4.168.001c.969 0 1.371 1.24.588 1.81l-3.374 2.454a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.542 1.118l-3.374-2.454a1 1 0 00-1.176 0l-3.374 2.454c-.787.57-1.843-.197-1.542-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.091 9.385c-.783-.57-.38-1.81.588-1.81l4.168-.001a1 1 0 00.95-.69L9.049 2.927z">
+                                </path>
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-1">2.40-7.85 cr</p>
+                </div>
+            </div>
+            <!-- Project Card 2 -->
+            <div class="flex-shrink-0 w-80 bg-white rounded-xl shadow-lg overflow-hidden">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAwmqmZ4CuFh5qtO4VY7p_e6sBLJUILDd-Iw&s"
+                    alt="Project 2" class="w-full h-40 object-cover">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-800">Seldha Havortland II Villas</h3>
+                    <div class="flex items-center mt-2">
+                        <span class="text-sm font-semibold text-gray-900 mr-2">4.90</span>
+                        <!-- Star icons for rating -->
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69l4.168.001c.969 0 1.371 1.24.588 1.81l-3.374 2.454a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.542 1.118l-3.374-2.454a1 1 0 00-1.176 0l-3.374 2.454c-.787.57-1.843-.197-1.542-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.091 9.385c-.783-.57-.38-1.81.588-1.81l4.168-.001a1 1 0 00.95-.69L9.049 2.927z">
+                                </path>
+                            </svg>
+                            <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69l4.168.001c.969 0 1.371 1.24.588 1.81l-3.374 2.454a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.542 1.118l-3.374-2.454a1 1 0 00-1.176 0l-3.374 2.454c-.787.57-1.843-.197-1.542-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.091 9.385c-.783-.57-.38-1.81.588-1.81l4.168-.001a1 1 0 00.95-.69L9.049 2.927z">
+                                </path>
+                            </svg>
+                            <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69l4.168.001c.969 0 1.371 1.24.588 1.81l-3.374 2.454a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.542 1.118l-3.374-2.454a1 1 0 00-1.176 0l-3.374 2.454c-.787.57-1.843-.197-1.542-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.091 9.385c-.783-.57-.38-1.81.588-1.81l4.168-.001a1 1 0 00.95-.69L9.049 2.927z">
+                                </path>
+                            </svg>
+                            <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69l4.168.001c.969 0 1.371 1.24.588 1.81l-3.374 2.454a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.542 1.118l-3.374-2.454a1 1 0 00-1.176 0l-3.374 2.454c-.787.57-1.843-.197-1.542-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.091 9.385c-.783-.57-.38-1.81.588-1.81l4.168-.001a1 1 0 00.95-.69L9.049 2.927z">
+                                </path>
+                            </svg>
+                            <svg class="w-4 h-4 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69l4.168.001c.969 0 1.371 1.24.588 1.81l-3.374 2.454a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.542 1.118l-3.374-2.454a1 1 0 00-1.176 0l-3.374 2.454c-.787.57-1.843-.197-1.542-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.091 9.385c-.783-.57-.38-1.81.588-1.81l4.168-.001a1 1 0 00.95-.69L9.049 2.927z">
+                                </path>
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-1">5.02-9.40 cr</p>
+                </div>
+            </div>
+            <!-- Project Card 3 -->
+            <div class="flex-shrink-0 w-80 bg-white rounded-xl shadow-lg overflow-hidden">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDXpCQghTN2HY_Td8lXNQrXFj4yJHf27GxTg&s"
+                    alt="Project 3" class="w-full h-40 object-cover">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-800">Seldha Havortland E Villas</h3>
+                    <div class="flex items-center mt-2">
+                        <span class="text-sm font-semibold text-gray-900 mr-2">4.90</span>
+                        <!-- Star icons for rating -->
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69l4.168.001c.969 0 1.371 1.24.588 1.81l-3.374 2.454a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.542 1.118l-3.374-2.454a1 1 0 00-1.176 0l-3.374 2.454c-.787.57-1.843-.197-1.542-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.091 9.385c-.783-.57-.38-1.81.588-1.81l4.168-.001a1 1 0 00.95-.69L9.049 2.927z">
+                                </path>
+                            </svg>
+                            <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69l4.168.001c.969 0 1.371 1.24.588 1.81l-3.374 2.454a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.542 1.118l-3.374-2.454a1 1 0 00-1.176 0l-3.374 2.454c-.787.57-1.843-.197-1.542-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.091 9.385c-.783-.57-.38-1.81.588-1.81l4.168-.001a1 1 0 00.95-.69L9.049 2.927z">
+                                </path>
+                            </svg>
+                            <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69l4.168.001c.969 0 1.371 1.24.588 1.81l-3.374 2.454a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.542 1.118l-3.374-2.454a1 1 0 00-1.176 0l-3.374 2.454c-.787.57-1.843-.197-1.542-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.091 9.385c-.783-.57-.38-1.81.588-1.81l4.168-.001a1 1 0 00.95-.69L9.049 2.927z">
+                                </path>
+                            </svg>
+                            <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69l4.168.001c.969 0 1.371 1.24.588 1.81l-3.374 2.454a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.542 1.118l-3.374-2.454a1 1 0 00-1.176 0l-3.374 2.454c-.787.57-1.843-.197-1.542-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.091 9.385c-.783-.57-.38-1.81.588-1.81l4.168-.001a1 1 0 00.95-.69L9.049 2.927z">
+                                </path>
+                            </svg>
+                            <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69l4.168.001c.969 0 1.371 1.24.588 1.81l-3.374 2.454a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.542 1.118l-3.374-2.454a1 1 0 00-1.176 0l-3.374 2.454c-.787.57-1.843-.197-1.542-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.091 9.385c-.783-.57-.38-1.81.588-1.81l4.168-.001a1 1 0 00.95-.69L9.049 2.927z">
+                                </path>
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-1">2.40-7.85 cr</p>
+                </div>
+            </div>
+            <!-- Additional cards could go here -->
+        </div>
+    </section>
+
+    <!-- Brokerage Info Section -->
+    <section class="container mx-auto px-4 py-16 flex flex-col lg:flex-row items-center gap-12">
+        <!-- Left content -->
+        <div class="lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left">
+            <h2 class="text-3xl font-bold text-gray-800">We are a global, boutique real estate brokerage</h2>
+            <p class="mt-4 text-lg text-gray-600 max-w-xl">
+                Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris in justo. Sed et sapien vitae nisl
+                luctus. Mauris in justo. Sed et sapien vitae nisl luctus.
+            </p>
+            <div class="mt-8 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                <button
+                    class="px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-lg hover:bg-blue-700 transition-colors">
+                    Browse more
+                </button>
+                <button
+                    class="px-6 py-3 border border-gray-300 text-gray-800 font-semibold rounded-lg hover:bg-gray-100 transition-colors">
+                    Read more
+                </button>
+            </div>
+            <div class="mt-8 grid grid-cols-3 gap-8 w-full max-w-md">
+                <div>
+                    <h3 class="text-3xl font-bold text-gray-900">12+</h3>
+                    <p class="text-gray-500 text-sm">Locations</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl font-bold text-gray-900">14+</h3>
+                    <p class="text-gray-500 text-sm">Agents</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl font-bold text-gray-900">10+</h3>
+                    <p class="text-gray-500 text-sm">Projects</p>
+                </div>
+            </div>
+        </div>
+        <!-- Right image -->
+        <div class="lg:w-1/2 w-full lg:mt-0 mt-8 rounded-2xl overflow-hidden shadow-2xl">
+            <img src="https://www.tallboxdesign.com/wp-content/uploads/2023/10/7-2-1024x576.webp"
+                alt="Real estate agents" class="w-full h-full object-cover">
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section
+        class="container mx-auto px-4 py-16 flex flex-col lg:flex-row items-center bg-white rounded-2xl shadow-xl mt-16 mb-8">
+        <!-- Left content -->
+        <div class="lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left p-8">
+            <h2 class="text-3xl font-bold text-gray-800">Subscribe Our Newsletter</h2>
+            <p class="mt-4 text-lg text-gray-600 max-w-lg">
+                Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris in justo. Sed et sapien vitae nisl
+                luctus. Mauris in justo. Sed et sapien vitae nisl luctus.
+            </p>
+            <div class="mt-8 flex flex-col sm:flex-row items-center w-full max-w-md gap-4">
+                <input type="text" placeholder="Enter your email"
+                    class="w-full px-5 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors">
+                <button
+                    class="w-full sm:w-auto px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-lg hover:bg-blue-700 transition-colors">
+                    Get a quote
+                </button>
+            </div>
+        </div>
+        <!-- Right image -->
+        <div class="lg:w-1/2 w-full lg:mt-0 mt-8 rounded-2xl overflow-hidden">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSW1sbyp0U9qmQgIsBVZV9Iqs3ZVt6Hqc1gqwTtNE71OXUQhiIovMslsqO9UrHGM92FObo&usqp=CAU"
+                alt="Newsletter" class="w-full h-full object-contain lg:object-cover">
+        </div>
+    </section>
+
+</body>
+
+</html>
+.
